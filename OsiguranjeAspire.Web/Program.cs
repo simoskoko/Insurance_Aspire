@@ -8,28 +8,29 @@ using Microsoft.AspNetCore.Components.Authorization;
 
 
 var builder = WebApplication.CreateBuilder(args);
+var apiBaseUrl = builder.Configuration["ApiBaseUrl"]
+                 ?? "http://apiservice";
 builder.AddServiceDefaults();
 builder.Services.AddRazorComponents().AddInteractiveServerComponents(); //ne secam se da li sam ovo dodao ja ili je ovo default, ali neka ostane
 builder.Services.AddOutputCache();
 builder.Services.AddHttpClient<PoliseApiClient>(client =>
 {
-    client.BaseAddress = new("http://apiservice");
-});
+    client.BaseAddress = new Uri(apiBaseUrl);});
 
 builder.Services.AddHttpClient<ZaposleniApiClient>(client =>
 {
-    client.BaseAddress = new("http://apiservice");
+    client.BaseAddress = new Uri(apiBaseUrl);
 });
 
 builder.Services.AddHttpClient<ProfileApiClient>(client =>
 {
-    client.BaseAddress = new("http://apiservice");
+    client.BaseAddress = new Uri(apiBaseUrl);
 });
 
 // register auth API client used by the login endpoint
 builder.Services.AddHttpClient<AuthApi>(client =>
 {
-    client.BaseAddress = new("http://apiservice");
+    client.BaseAddress = new Uri(apiBaseUrl);
 });
 
 //auth servis

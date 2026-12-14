@@ -8,11 +8,6 @@ using OsiguranjeAspire.ApiService.Data;
 using OsiguranjeAspire.ApiService.Models;
 using OsiguranjeAspire.Contracts.Polise;
 using OsiguranjeAspire.Contracts.Korisnici;
-using OsiguranjeAspire.Web;
-using OsiguranjeAspire.Web.Auth;
-using OsiguranjeAspire.Web.Components;
-using OsiguranjeAspire.Web.Components.Pages;
-using OsiguranjeAspire.Web.Services;
 using System.Net.Http.Headers;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -35,15 +30,12 @@ builder.Services.AddHttpClient("api", client =>
     client.BaseAddress = new Uri("http://apiservice");
 });//.AddHttpMessageHandler<TokenHttpClientHandler>();
 
-builder.Services.AddProblemDetails(); // no options for older 
-builder.Services.AddRazorPages();
-builder.Services.AddServerSideBlazor();
-builder.Services.AddRazorComponents()
-    .AddInteractiveServerComponents(); // or AddInteractiveWebAssemblyComponents() if that’s your setup
 
 // Add authentication for cookies
 builder.Services.AddAuthentication("Cookies")
     .AddCookie("Cookies");
+builder.Services.AddAuthorization();
+builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
@@ -56,8 +48,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapDefaultEndpoints();
-app.MapRazorComponents<App>()
-   .AddInteractiveServerRenderMode();
+
 
 app.MapGet("/api/polise/next-number", async (OsiguranjeContext db) =>
 {
@@ -527,9 +518,6 @@ app.MapPost("/api/auth/login", async (AuthLoginRequest request, HttpContext ctx,
         id = employee?.Id
     });
 });
-
-app.UseAuthentication();
-app.UseAuthorization();
 
 app.Run();
 

@@ -4,6 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <UserSecretsId>284f2682-52c9-4537-a8ef-91d6796f10e5</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -15,10 +16,10 @@
     </PackageReference>
   </ItemGroup>
 
-  <ItemGroup>
+<ItemGroup>
     <ProjectReference Include="..\OsiguranjeAspire.ServiceDefaults\OsiguranjeAspire.ServiceDefaults.csproj" />
-    <ProjectReference Include="..\OsiguranjeAspire.Web\OsiguranjeAspire.Web.csproj" />
-  </ItemGroup>
+    <ProjectReference Include="..\OsiguranjeAspire.Contracts\OsiguranjeAspire.Contracts.csproj" />
+</ItemGroup>
 
   <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JsonSchema="https://www.schemastore.org/appsscript.json" /></VisualStudio></ProjectExtensions>
 

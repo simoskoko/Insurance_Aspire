@@ -1,0 +1,47 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+    volumes:
+      - mssql-data:/var/opt/mssql
+    ports:
+      - "127.0.0.1:1433:1433"
+
+  apiservice:
+    image: osiguranje-api:1.0
+    container_name: apiservice
+    build:
+      context: .
+      dockerfile: OsiguranjeAspire.ApiService/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: ${ConnectionStrings__DefaultConnection}
+    depends_on:
+      - sqlserver
+    ports:
+      - "127.0.0.1:8081:8080"
+
+  webfrontend:
+    image: osiguranje-web:1.0
+    container_name: webfrontend
+    build:
+      context: .
+      dockerfile: OsiguranjeAspire.Web/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ApiBaseUrl: http://apiservice:8080
+    depends_on:
+      - apiservice
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  mssql-data:
+    external: true
